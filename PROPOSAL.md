@@ -12,7 +12,7 @@ Actually, I yapping and being too optimistic (_arrogant!_ lol ┗|｀O′|┛). 
 
 &nbsp;
 
-## 🤔 Why?
+## 🤔?
 
 **Why? Why you? Why this project?**
 
@@ -38,8 +38,6 @@ _(>'-'<) Many "2000 LOC" project I admired have inspired me a lot. Though, by my
 
 &nbsp;
 
-## What?
-
 **What's problem to solve?**
 
 I believe Rust GUI (and UI in general) have many annoying problems, and I also believe all that problems is just another side of the only one root problem: complexity in both quantity and quality.
@@ -49,6 +47,28 @@ Too many styling options -> quantity complex ㄟ( ▔, ▔ )ㄏ
 Too powerful layout system or rendering engine -> quality complex ╮（╯＿╰）╭
 
 Ambiguous problems, right? I will try to cut it out later.
+
+&nbsp;
+
+**How is it look like?**
+
+It will be the first Rust GUI library ☝️ which:
+
+- Commit v1
+- Lightweight: 5000 LOC, minimal dependencies, fast compilation time
+- There is only one way to do things
+- Not too freedom, not too restrictive
+- Have it own design methodology 
+
+Pros:
+
+- Never wonder "how to" because there is only one straight forward way to do
+- Focus more on interaction than appearance.
+
+Cons:
+
+- Not much powerful: it isn't crazy as 1/10 CSS
+- Must compromise with limited design choices
 
 &nbsp;
 
