@@ -55,20 +55,154 @@ Ambiguous problems, right? I will try to cut it out later.
 It will be the first Rust GUI library ☝️ which:
 
 - Commit v1
-- Lightweight: 5000 LOC, minimal dependencies, fast compilation time
+- Minimal codebase: 5000 LOC
 - There is only one way to do things
-- Not too freedom, not too restrictive
-- Have it own design methodology 
+- Not much freedom, but also not too restrictive
+- Have it own design methodology
 
-Pros:
+👍 Pros:
 
-- Never wonder "how to" because there is only one straight forward way to do
+- Never wonder "how to" because there is only one straightforward way to do
 - Focus more on interaction than appearance.
 
-Cons:
+👎 Cons:
 
 - Not much powerful: it isn't crazy as 1/10 CSS
 - Must compromise with limited design choices
+
+&nbsp;
+
+## ✍️!
+
+Lazy-first + Cut the scope + Rethinking + Add some quote to make the decision seem legit (ʘ ͜ʖ ʘ)
+
+This will be how I propose design decisions.
+
+&nbsp;
+
+### **1. Lowkey UI Library**
+
+Obviously, 5000 LOC can't become a serious UI library. Its scope needed to be clarified.
+
+💎 Included:
+
+- Layout & Rendering
+- IME
+- a11y
+- Basic widgets
+
+💔 Not Included:
+
+- i18n
+- Threading
+- Advanced widgets
+- Networking, Database, Tooling...
+
+> [!NOTE]
+> _**"Just a lowkey UI library"**_
+
+&nbsp;
+
+### **2. ELM Architecture**
+
+For suck a 5000 LOC GUI library, applications created with it would also be relatively small. By the way, I want this library to be easy to use. I also personally like `Iced`.
+
+ELM is a reasonable choice.
+
+Furthermore:
+
+- Immediate-mode is a bit unfamiliar with most web dev. And waste CPU compute.
+- Retained-mode: I hate state.
+
+Build small application + Easy to use -> ELM 🔥
+
+> [!NOTE]
+> _**"ELM Architecture is perfectly fine for small apps."**_
+
+&nbsp;
+
+### **3. Trusted Crates**
+
+There're some big boys I trust: `winit` + `wgpu` + `cosmic-text` + `tiny-skia`
+
+- `winit` provide great abstraction for manage window
+- `wgpu` give me superpower of GPU rendering, fallback to `tiny-skia` in case GPU is not available
+- `cosmic-text`: "Don't ever mess with text layout!"
+
+For sure there are other options, more lightweight, and hand-on like `miniquad`, `skrifa`,... But to be honest, I am lazy.
+
+👍 Pros:
+
+- Can be trusted 🥰
+- Fast development
+
+👎 Cons:
+
+- Overpowered
+- Larger binary
+
+Anyway...
+
+> [!NOTE]
+> _**"Build house with strong bricks and pay for the debt."**_
+
+&nbsp;
+
+### **4. Layout and Aesthetic**
+
+**4.1. No Margin**
+
+Simple box model:
+
+```
+OUTLINE + [BORDER + PADDING + CONTENT]
+```
+
+Margin is just padding but for outside, huh (⊙_⊙)？ If so, it's ok to remove it, right?
+
+Margin make solving layout a bit more complex. And one more aspect to care along with padding, border.
+
+> [!NOTE]
+> _**"Margin is unnecessary!"**_
+
+&nbsp;
+
+**4.2. Uniform Everything**
+
+**Padding** are the same all sides. No `padding-inline` or `padding-top`...
+
+The same for **border**, **outline**, **gap** and everything else if I miss listing.
+
+Just think about it. The application would look more symmetric, balanced and may be a bit more boring. But it will eliminate many type of questions about alignment!
+
+👍 Pros: Easier to make decision. _"This button obviously should be `p-2`"_
+
+👎 Cons: You can't set wider horizontal padding `px-3` anymore 🫠
+
+> [!NOTE]
+> _**"All path lead me to you!"**_
+
+&nbsp;
+
+**4.3. No Rounded Corners**
+
+I find it really annoying to use rounded corners (˘･_･˘)
+
+Once you set corner radius for one element, you suddenly have to care for entire application too. Nah, I refuse to use this invention.
+
+| Rounded corners ▢    | Squared corners ◻     |
+| -------------------- | --------------------- |
+| Look friendly 🥰     | Feel the authority 😎 |
+| Hard to get right 😿 | Always get right 😻   |
+
+Some people may feel squared corners too dangerous ㄟ( ▔, ▔ )ㄏ
+
+It's also loss of variation. Rounded corners may have tier small, medium, large, or full rounded. Squared is squared only. It's both a pros and cons.
+
+By the way...
+
+> [!NOTE]
+> _**Squared corners for the realm of minimalism!**_
 
 &nbsp;
 
